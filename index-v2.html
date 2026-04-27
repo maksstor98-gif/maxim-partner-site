@@ -261,11 +261,11 @@
 </style>
 
 <!-- ============================================================
-     META PIXEL — TODO: подставить свой Pixel ID вместо META_PIXEL_ID
-     ID берётся в Meta Business Suite → Events Manager → Pixel
+     META PIXEL — Pixel ID 2093113281540349 (Maxim Partner)
+     Чтобы поменять — подставить новое значение в window.PIXEL_ID ниже
      ============================================================ -->
 <script>
-  window.META_PIXEL_ID = 'META_PIXEL_ID'; // <-- сюда твой Pixel ID
+  window.PIXEL_ID = '2093113281540349'; // <-- сюда твой Pixel ID
 
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -274,13 +274,13 @@
   (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 
   // Init только если ID реально подставлен (не ругаться в браузере на превью)
-  if (window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
-    fbq('init', window.META_PIXEL_ID);
+  if (window.PIXEL_ID) {
+    fbq('init', window.PIXEL_ID);
     fbq('track', 'PageView');
   }
 </script>
 <noscript>
-  <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=META_PIXEL_ID&ev=PageView&noscript=1" />
+  <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2093113281540349&ev=PageView&noscript=1" />
 </noscript>
 
 <!-- TODO: вставить ID Яндекс.Метрики (если нужна) -->
@@ -1505,7 +1505,7 @@
       }
 
       track('form_submit_success', payload);
-      if (typeof fbq !== 'undefined' && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
+      if (typeof fbq !== 'undefined' && window.PIXEL_ID) {
         fbq('track', 'Lead', { source: payload.source });
       }
 
@@ -1530,7 +1530,7 @@
   // ========== Tracking ==========
   function track(event, payload) {
     // Meta Pixel — стандартные и кастомные события
-    if (typeof fbq !== 'undefined' && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
+    if (typeof fbq !== 'undefined' && window.PIXEL_ID) {
       const standardEvents = { form_submit_success: 'Lead', view_landing: 'PageView' };
       if (standardEvents[event]) fbq('track', standardEvents[event], payload || {});
       else fbq('trackCustom', event, payload || {});
