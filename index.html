@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Maxim Partner — партнёр по росту оборота для собственников сетей</title>
+<meta name="description" content="Привожу прогретых покупателей франшизы. 8 продаж за 2 месяца на кейсе GL-Study. Сети от 2 точек. Партнёрская модель." />
+
+<meta property="og:title" content="Maxim Partner — партнёр по росту оборота" />
+<meta property="og:description" content="8 франшиз за 2 месяца. Партнёрство по росту оборота для собственников сетей." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://maxim-partner.kz" />
+<!-- TODO: добавить og:image -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['Manrope', 'sans-serif'],
+          body: ['Inter', 'sans-serif']
+        },
+        colors: {
+          deep: '#0A0A0F',
+          card: '#14141B',
+          stroke: '#23232E',
+          textmuted: '#A1A1AA',
+          accent: { purple: '#A855F7', pink: '#EC4899', orange: '#F97316' }
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root {
+    --bg-deep: #0A0A0F; --bg-card: #14141B; --stroke: #23232E;
+    --text-primary: #FFFFFF; --text-muted: #A1A1AA;
+    --accent-purple: #A855F7; --accent-pink: #EC4899; --accent-orange: #F97316;
+  }
+  * { -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-deep); color: var(--text-primary);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+
+  .gradient-glow {
+    background: radial-gradient(circle at 20% 30%, rgba(168, 85, 247, 0.4), transparent 50%),
+                radial-gradient(circle at 80% 60%, rgba(236, 72, 153, 0.3), transparent 50%),
+                radial-gradient(circle at 50% 100%, rgba(249, 115, 22, 0.25), transparent 60%);
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #A855F7 0%, #EC4899 50%, #F97316 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .gradient-border { position: relative; background: var(--bg-card); }
+  .gradient-border::before {
+    content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.5), rgba(236, 72, 153, 0.3), transparent 60%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 10px 40px -10px rgba(168, 85, 247, 0.5);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 16px 50px -10px rgba(168, 85, 247, 0.7); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+  /* === АНИМАЦИИ === */
+  @keyframes spin-cw { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes spin-ccw { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.92; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.04); }
+  }
+  @keyframes float-subtle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    33%  { transform: translate(30px, -20px) scale(1.05); }
+    66%  { transform: translate(-20px, 25px) scale(0.95); }
+    100% { transform: translate(0, 0) scale(1); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === HERO ОРБИТАЛЬНАЯ СИСТЕМА (концентрическая) === */
+  .hero-stage {
+    position: absolute;
+    inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    will-change: transform;
+  }
+  .ring-wrap {
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    will-change: transform;
+  }
+  /* Концентрические радиусы — компактная система прямо вокруг цифры 8 */
+  .ring-wrap.r0 { width: 240px; height: 240px; animation: spin-ccw 22s linear infinite; }
+  .ring-wrap.r1 { width: 320px; height: 320px; animation: spin-cw 32s linear infinite; }
+  .ring-wrap.r2 { width: 420px; height: 420px; animation: spin-ccw 45s linear infinite; }
+  .ring-wrap.r3 { width: 540px; height: 540px; animation: spin-cw 60s linear infinite; }
+  .ring-circle {
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .ring-circle.dashed { border-style: dashed; border-color: rgba(255, 255, 255, 0.06); }
+  .planet {
+    position: absolute;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A855F7, #EC4899);
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.65), 0 0 48px rgba(236, 72, 153, 0.25);
+    transform: translate(-50%, -50%);
+    will-change: transform;
+  }
+  .planet.alt  { background: linear-gradient(135deg, #EC4899, #F97316); box-shadow: 0 0 24px rgba(236, 72, 153, 0.65), 0 0 48px rgba(249, 115, 22, 0.25); }
+  .planet.cool { background: linear-gradient(135deg, #6366F1, #A855F7); box-shadow: 0 0 24px rgba(99, 102, 241, 0.55), 0 0 48px rgba(168, 85, 247, 0.3); }
+  .planet.xs { width: 8px;  height: 8px; }
+  .planet.sm { width: 12px; height: 12px; }
+  .planet.md { width: 16px; height: 16px; }
+  .planet.lg { width: 22px; height: 22px; }
+
+  /* Тонкая звезда в фоне (только 4 штуки, не отвлекают) */
+  .star {
+    position: absolute; border-radius: 50%;
+    background: white; opacity: 0.5;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+
+  /* Центральная цифра — главный визуальный якорь (внутри hero-stage flex-center) */
+  .hero-number {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    pointer-events: none;
+  }
+  .hero-number-content { animation: pulse-glow 5s ease-in-out infinite; will-change: transform; }
+
+  /* Статичное цветовое пятно за цифрой (без drift) */
+  .hero-blob {
+    position: absolute; left: 50%; top: 50%;
+    width: 360px; height: 360px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(168,85,247,0.45) 0%, rgba(236,72,153,0.22) 40%, transparent 70%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+
+  .float-element { animation: float-subtle 6s ease-in-out infinite; }
+
+  /* Доступность: уменьшение анимаций по запросу системы */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .ring-wrap, .planet, .hero-number-content, .star, .hero-blob, .float-element { animation: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* Калькулятор range */
+  input[type="range"] {
+    -webkit-appearance: none; appearance: none; height: 6px;
+    background: linear-gradient(90deg, #A855F7, #EC4899);
+    border-radius: 999px; outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 24px; height: 24px; border-radius: 50%; background: #fff; cursor: pointer;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
+    transition: box-shadow 0.2s ease;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { box-shadow: 0 0 0 8px rgba(168, 85, 247, 0.35); }
+  input[type="range"]::-moz-range-thumb {
+    width: 24px; height: 24px; border-radius: 50%; background: #fff; cursor: pointer; border: none;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.25);
+  }
+
+  /* FAQ */
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform 0.2s ease; }
+
+  .modal-backdrop { backdrop-filter: blur(8px); }
+
+  .sticky-cta { transition: transform 0.3s ease, opacity 0.3s ease; }
+  .sticky-cta.hidden-cta { transform: translateY(120%); opacity: 0; pointer-events: none; }
+
+  .case-card { background: linear-gradient(180deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.01) 100%); transition: transform 0.3s ease, border-color 0.3s ease; }
+  .case-card:hover { transform: translateY(-4px); }
+
+  .step-num {
+    background: linear-gradient(135deg, #A855F7 0%, #EC4899 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  /* Аватар-плейсхолдер для блока «Кто я» */
+  .avatar-frame {
+    position: relative;
+    background: linear-gradient(135deg, rgba(168,85,247,0.15), rgba(236,72,153,0.1));
+    border-radius: 32px;
+    overflow: hidden;
+  }
+  .avatar-frame::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 20%, rgba(168, 85, 247, 0.4), transparent 60%);
+    pointer-events: none;
+  }
+
+  @media (max-width: 768px) {
+    h1 { letter-spacing: -0.025em; }
+    .ring-wrap.r0 { width: 170px; height: 170px; }
+    .ring-wrap.r1 { width: 230px; height: 230px; }
+    .ring-wrap.r2 { width: 300px; height: 300px; }
+    .ring-wrap.r3 { width: 370px; height: 370px; opacity: 0.7; }
+    .hero-blob { width: 240px; height: 240px; }
+  }
+  @media (max-width: 420px) {
+    .ring-wrap.r0 { width: 150px; height: 150px; }
+    .ring-wrap.r1 { width: 210px; height: 210px; }
+    .ring-wrap.r2 { width: 280px; height: 280px; }
+    .ring-wrap.r3 { display: none; }
+    .hero-blob { width: 200px; height: 200px; }
+  }
+</style>
+
+<!-- ============================================================
+     META PIXEL — TODO: подставить свой Pixel ID вместо META_PIXEL_ID
+     ID берётся в Meta Business Suite → Events Manager → Pixel
+     ============================================================ -->
+<script>
+  window.META_PIXEL_ID = 'META_PIXEL_ID'; // <-- сюда твой Pixel ID
+
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
+  (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+  // Init только если ID реально подставлен (не ругаться в браузере на превью)
+  if (window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
+    fbq('init', window.META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=META_PIXEL_ID&ev=PageView&noscript=1" />
+</noscript>
+
+<!-- TODO: вставить ID Яндекс.Метрики (если нужна) -->
+</head>
+<body class="font-body antialiased">
+
+<!-- =========================================================
+     NAV
+     ========================================================= -->
+<nav class="fixed top-0 left-0 right-0 z-40 bg-deep/80 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center">
+        <span class="font-display font-extrabold text-white text-lg">M</span>
+      </div>
+      <span class="font-display font-bold text-white text-lg hidden sm:inline">Maxim Partner</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#cases" class="text-sm text-textmuted hover:text-white transition">Кейсы</a>
+      <a href="#problem" class="text-sm text-textmuted hover:text-white transition">Знакомо?</a>
+      <a href="#about" class="text-sm text-textmuted hover:text-white transition">Кто я</a>
+      <a href="#calculator" class="text-sm text-textmuted hover:text-white transition">Калькулятор</a>
+      <a href="#faq" class="text-sm text-textmuted hover:text-white transition">FAQ</a>
+    </div>
+    <button onclick="openModal('cta-nav')" class="btn-primary px-5 py-2.5 rounded-full text-white font-semibold text-sm">
+      Записаться на диагностику
+    </button>
+  </div>
+</nav>
+
+<!-- =========================================================
+     BL1: HERO (новая орбитальная анимация + адаптив)
+     ========================================================= -->
+<section class="relative pt-28 pb-16 md:pt-32 md:pb-24 px-5 md:px-8 overflow-hidden">
+  <div class="absolute inset-0 gradient-glow opacity-90 pointer-events-none"></div>
+
+  <!-- Звёзды-частицы в фоне (4 шт, не отвлекают) -->
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="star" style="top: 18%; left: 10%; width: 3px; height: 3px; animation-delay: 0s;"></div>
+    <div class="star" style="top: 30%; left: 90%; width: 2px; height: 2px; animation-delay: 1.2s;"></div>
+    <div class="star" style="top: 75%; left: 12%; width: 2px; height: 2px; animation-delay: 2s;"></div>
+    <div class="star" style="top: 80%; left: 88%; width: 3px; height: 3px; animation-delay: 0.8s;"></div>
+  </div>
+
+  <div class="relative max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+
+    <!-- Текстовая колонка (сверху на мобилке, слева на десктопе) -->
+    <div class="lg:col-span-7 order-1">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm text-textmuted mb-7 reveal visible">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Беру 5 проектов в этом квартале
+      </div>
+
+      <h1 class="font-display font-extrabold text-[40px] md:text-[68px] lg:text-[80px] leading-[1.0] mb-6 md:mb-7 reveal visible">
+        Клиент сам пытался<br/>год продать франшизу.<br/>
+        <span class="gradient-text">Мы закрыли 8 за два месяца.</span>
+      </h1>
+
+      <p class="text-base md:text-xl text-textmuted leading-relaxed max-w-2xl mb-8 md:mb-10 reveal visible reveal-delay-1">
+        Если у тебя сеть от 2 точек и ты устал тратить время на «холодных» франчайзи, которые в конце говорят «я подумаю», давай поговорим. Я приведу тебе покупателей, которые уже всё знают и готовы подписать договор.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-3 reveal visible reveal-delay-2">
+        <button onclick="openModal('cta1-hero')" class="btn-primary px-8 py-4 rounded-full text-white font-semibold text-base">
+          Записаться на диагностику
+        </button>
+        <a href="#cases" class="btn-ghost px-8 py-4 rounded-full text-white font-semibold text-base text-center">
+          Посмотреть как это работало
+        </a>
+      </div>
+    </div>
+
+    <!-- Визуальная колонка с орбитами (снизу на мобилке, справа на десктопе) -->
+    <div class="lg:col-span-5 order-2 relative">
+      <div class="relative mx-auto w-full max-w-[340px] sm:max-w-[420px] lg:max-w-[520px] aspect-square">
+        <!-- Драйфующее цветовое пятно -->
+        <div class="hero-blob"></div>
+
+        <div class="hero-stage">
+          <!-- Внешняя орбита: 4 планеты на 30°, 120°, 210°, 300° (квадрат со смещением) -->
+          <div class="ring-wrap r3">
+            <div class="ring-circle dashed"></div>
+            <div class="planet md"      style="top: 6.7%;  left: 75%;"></div>
+            <div class="planet lg cool" style="top: 75%;   left: 93.3%;"></div>
+            <div class="planet sm alt"  style="top: 93.3%; left: 25%;"></div>
+            <div class="planet xs"      style="top: 25%;   left: 6.7%;"></div>
+          </div>
+          <!-- Средняя орбита: 3 планеты на 0°, 120°, 240° (равносторонний треугольник) -->
+          <div class="ring-wrap r2">
+            <div class="ring-circle"></div>
+            <div class="planet md alt"  style="top: 0%;   left: 50%;"></div>
+            <div class="planet sm"      style="top: 75%;  left: 93.3%;"></div>
+            <div class="planet xs cool" style="top: 75%;  left: 6.7%;"></div>
+          </div>
+          <!-- Внутренняя орбита: 2 планеты на 0° и 180° (диаметр) -->
+          <div class="ring-wrap r1">
+            <div class="ring-circle"></div>
+            <div class="planet sm"     style="top: 0%;   left: 50%;"></div>
+            <div class="planet xs alt" style="top: 100%; left: 50%;"></div>
+          </div>
+          <!-- Близкая орбита прямо вокруг цифры: 6 точек через каждые 60° (хоровод) -->
+          <div class="ring-wrap r0">
+            <div class="ring-circle"></div>
+            <div class="planet xs"      style="top: 0%;    left: 50%;"></div>
+            <div class="planet xs alt"  style="top: 25%;   left: 93.3%;"></div>
+            <div class="planet xs cool" style="top: 75%;   left: 93.3%;"></div>
+            <div class="planet xs"      style="top: 100%;  left: 50%;"></div>
+            <div class="planet xs alt"  style="top: 75%;   left: 6.7%;"></div>
+            <div class="planet xs cool" style="top: 25%;   left: 6.7%;"></div>
+          </div>
+
+          <!-- Центральная цифра — главный визуальный якорь, внутри flex-center stage -->
+          <div class="hero-number">
+            <div class="hero-number-content">
+              <div class="font-display font-extrabold text-[100px] md:text-[150px] lg:text-[180px] leading-none gradient-text">8</div>
+              <div class="text-textmuted text-[10px] md:text-xs tracking-[0.3em] uppercase mt-2">франшиз за 2 месяца</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     BL2: КЕЙСЫ (передвинуто вторым блоком)
+     ========================================================= -->
+<section id="cases" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Это не теория.<br/>
+        <span class="gradient-text">Это происходило с моими клиентами.</span>
+      </h2>
+      <p class="text-textmuted text-lg leading-relaxed">
+        Три истории, в которых собственники сетей выходили на новый уровень оборота. Цифры реальные, можешь спросить у любого из них.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="case-card border border-stroke rounded-3xl p-7 hover:border-accent-purple/40 reveal">
+        <div class="flex items-center gap-3 mb-7">
+          <div class="px-3 py-1 rounded-full bg-accent-purple/20 text-accent-purple text-xs font-semibold">Образование</div>
+        </div>
+        <div class="font-display font-extrabold text-6xl gradient-text mb-2">8</div>
+        <div class="text-white text-lg font-semibold mb-7">франшиз за 2 месяца</div>
+        <h3 class="font-display font-bold text-2xl text-white mb-4">GL-Study</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка А</span>
+            <span class="text-white text-right">0 продаж за весь год</span>
+          </div>
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка Б</span>
+            <span class="text-white text-right">8 франшиз за 2 мес</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-textmuted">Срок</span>
+            <span class="text-white text-right">2 месяца</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white/5 text-xs text-textmuted leading-relaxed">
+          Год они продавали сами и продали ноль. Я зашёл партнёром, и через два месяца у них восемь подписанных договоров.
+        </div>
+      </div>
+
+      <div class="case-card border border-stroke rounded-3xl p-7 hover:border-accent-pink/40 reveal reveal-delay-1">
+        <div class="flex items-center gap-3 mb-7">
+          <div class="px-3 py-1 rounded-full bg-accent-pink/20 text-accent-pink text-xs font-semibold">Хранение вещей</div>
+        </div>
+        <div class="font-display font-extrabold text-6xl gradient-text mb-2">6+</div>
+        <div class="text-white text-lg font-semibold mb-7">точек из 1 за 4 года</div>
+        <h3 class="font-display font-bold text-2xl text-white mb-4">Сандык-склад</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка А</span>
+            <span class="text-white text-right">1 точка, локально</span>
+          </div>
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка Б</span>
+            <span class="text-white text-right">6+ точек, франшиза</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-textmuted">Срок</span>
+            <span class="text-white text-right">4 года совместно</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white/5 text-xs text-textmuted leading-relaxed">
+          Был один склад в Алматы. Сегодня их продают как франшизу по всей стране.
+        </div>
+      </div>
+
+      <div class="case-card border border-stroke rounded-3xl p-7 hover:border-accent-orange/40 reveal reveal-delay-2">
+        <div class="flex items-center gap-3 mb-7">
+          <div class="px-3 py-1 rounded-full bg-accent-orange/20 text-accent-orange text-xs font-semibold">Личный кейс</div>
+        </div>
+        <div class="font-display font-extrabold text-6xl gradient-text mb-2">190</div>
+        <div class="text-white text-lg font-semibold mb-7">млн ₸ за первый год</div>
+        <h3 class="font-display font-bold text-2xl text-white mb-4">Своя консалтинговая</h3>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка А</span>
+            <span class="text-white text-right">0, запуск с нуля</span>
+          </div>
+          <div class="flex justify-between border-b border-white/5 pb-3">
+            <span class="text-textmuted">Точка Б</span>
+            <span class="text-white text-right">190 млн ₸ оборота</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-textmuted">Срок</span>
+            <span class="text-white text-right">12 месяцев</span>
+          </div>
+        </div>
+        <div class="mt-6 pt-6 border-t border-white/5 text-xs text-textmuted leading-relaxed">
+          Прежде чем продавать тебе модель роста, я её на себе проверил. Это моя компания, а это её цифры.
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <button onclick="openModal('cta-cases')" class="btn-primary px-8 py-4 rounded-full text-white font-semibold">
+        Хочу такие же цифры у себя
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL3: ПРОБЛЕМА (стиль Фрэнка Керна)
+     ========================================================= -->
+<section id="problem" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-16 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Послушай. Это знакомая картина?
+      </h2>
+      <p class="text-textmuted text-lg leading-relaxed max-w-3xl mx-auto">
+        Я прохожу её с собственниками сетей каждую неделю. Скорее всего, что-то из этого ты уже узнал в себе. Если да, читай до конца.
+      </p>
+    </div>
+
+    <div class="space-y-4">
+      <div class="bg-card border border-stroke rounded-2xl p-6 md:p-8 grid md:grid-cols-12 gap-5 md:gap-7 items-start reveal">
+        <div class="md:col-span-1 font-display font-extrabold text-5xl gradient-text leading-none">01</div>
+        <div class="md:col-span-11">
+          <h3 class="font-display font-bold text-xl text-white mb-3">Лендинг есть. Реклама идёт. Заявки тоже идут. А подписанных договоров на франшизу нет.</h3>
+          <p class="text-textmuted leading-relaxed">Ты вкладываешь, видишь цифры в кабинете, считаешь стоимость лида. Лиды есть. А денег от франчайзи как не было, так и нет. И ты не понимаешь где разрыв.</p>
+        </div>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-6 md:p-8 grid md:grid-cols-12 gap-5 md:gap-7 items-start reveal">
+        <div class="md:col-span-1 font-display font-extrabold text-5xl gradient-text leading-none">02</div>
+        <div class="md:col-span-11">
+          <h3 class="font-display font-bold text-xl text-white mb-3">Каждая встреча с потенциальным франчайзи отнимает у тебя 2-3 часа. И заканчивается «я подумаю».</h3>
+          <p class="text-textmuted leading-relaxed">Шесть встреч, восемь, десять. Ты тратишь время которое мог бы потратить на сеть. И в конце слышишь «нам нужно посоветоваться с партнёром, я перезвоню». Не перезвонит.</p>
+        </div>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-6 md:p-8 grid md:grid-cols-12 gap-5 md:gap-7 items-start reveal">
+        <div class="md:col-span-1 font-display font-extrabold text-5xl gradient-text leading-none">03</div>
+        <div class="md:col-span-11">
+          <h3 class="font-display font-bold text-xl text-white mb-3">Лид заходит абсолютно холодным. Вообще ничего не знает.</h3>
+          <p class="text-textmuted leading-relaxed">Просит описать концепцию заново. Спрашивает «а почему именно вы». Хочет видеть финансы, а ты только начинаешь рассказ. Никто не покупает дорогую вещь после первого знакомства, и франшиза за 7-15 миллионов не исключение.</p>
+        </div>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-6 md:p-8 grid md:grid-cols-12 gap-5 md:gap-7 items-start reveal">
+        <div class="md:col-span-1 font-display font-extrabold text-5xl gradient-text leading-none">04</div>
+        <div class="md:col-span-11">
+          <h3 class="font-display font-bold text-xl text-white mb-3">Ты уже работал с агентством. Слил бюджет. Доверия к маркетингу больше нет.</h3>
+          <p class="text-textmuted leading-relaxed">Тебе наобещали лиды, заявки, конверсии и прочую красивую отчётность. По факту получил картинки в Photoshop и счёт за услуги. Понимаю. Я этому рынку тоже не доверяю.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Текст-связка после болей (как просил пользователь) -->
+    <div class="mt-14 max-w-3xl mx-auto text-center reveal">
+      <div class="gradient-border rounded-3xl p-7 md:p-10">
+        <p class="text-xl md:text-2xl text-white leading-relaxed font-display font-medium">
+          Если на 3 пункта из 4 ответил «да», заполняй заявку. Менеджер свяжется и расскажет как мы работаем дальше.
+        </p>
+        <button onclick="openModal('cta-problem')" class="btn-primary mt-7 px-8 py-4 rounded-full text-white font-semibold">
+          Записаться на диагностику
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL4: КАК ЭТО РАБОТАЕТ (без обучения отдела продаж)
+     ========================================================= -->
+<section class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Что будет происходить пока<br/>ты занят сетью
+      </h2>
+      <p class="text-textmuted text-lg leading-relaxed">
+        Я и моя команда строим систему которая делает всю «холодную» работу за тебя. Когда франчайзи попадает к тебе на разговор, он уже всё знает и готов покупать.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-purple/40 transition reveal">
+        <div class="w-12 h-12 rounded-xl bg-accent-purple/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Упаковка под язык покупателя</h3>
+        <p class="text-textmuted leading-relaxed text-sm">Не «франшиза с большим потенциалом», а конкретное предложение которое отвечает на вопросы франчайзи до того как он их задал.</p>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-pink/40 transition reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl bg-accent-pink/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Привлечение через платный трафик</h3>
+        <p class="text-textmuted leading-relaxed text-sm">Креативы, посадочные, рекламные кабинеты в Meta, Instagram, TikTok. Под Казахстан, под нужного франчайзи, под твою точку Б.</p>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-orange/40 transition reveal">
+        <div class="w-12 h-12 rounded-xl bg-accent-orange/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Прогрев лидов до состояния «готов покупать»</h3>
+        <p class="text-textmuted leading-relaxed text-sm">Цепочка из 5-7 касаний между первой рекламой и заявкой. Видео, кейсы, ответы на возражения. Пока человек ходит по этой цепочке, он перестаёт быть холодным.</p>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-purple/40 transition reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl bg-accent-purple/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Заявка только от прогретого покупателя</h3>
+        <p class="text-textmuted leading-relaxed text-sm">К тебе попадает только тот кто прошёл всю цепочку и уже знает кто ты, что продаёшь и почему стоит этих денег. Тебе остаётся проверить совместимость и подписать договор.</p>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-pink/40 transition reveal">
+        <div class="w-12 h-12 rounded-xl bg-accent-pink/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-pink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Видео-инструкции для квалификации и закрытия</h3>
+        <p class="text-textmuted leading-relaxed text-sm">Дам видео и шпаргалки для встреч с прогретыми лидами. Не учу твою команду, не строю тебе отдел продаж. Просто даю инструменты, которые работают.</p>
+      </div>
+
+      <div class="bg-card border border-stroke rounded-2xl p-7 hover:border-accent-orange/40 transition reveal reveal-delay-1">
+        <div class="w-12 h-12 rounded-xl bg-accent-orange/15 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6 text-accent-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-white mb-3">Аналитика до прибыли, не до клика</h3>
+        <p class="text-textmuted leading-relaxed text-sm">Раз в неделю отчёт собственнику в цифрах оборота. Не CTR и охваты, а сколько франчайзи пришло, сколько заплатило, сколько прирост в обороте.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL5: КТО Я (с фото)
+     ========================================================= -->
+<section id="about" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+
+      <!-- Левая часть: фото -->
+      <div class="md:col-span-5 reveal">
+        <div class="avatar-frame aspect-[4/5] relative">
+          <img src="IMG_7386.JPG" alt="Максим Сторошенко, партнёр по росту оборота" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="absolute inset-0 hidden flex-col items-center justify-center text-center p-8">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center mb-5">
+              <span class="font-display font-extrabold text-white text-6xl">M</span>
+            </div>
+            <div class="text-white font-semibold text-lg">Положи файл maxim.jpg рядом с index-v2.html</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая часть: текст -->
+      <div class="md:col-span-7 reveal reveal-delay-1">
+        <div class="text-textmuted text-sm tracking-widest uppercase font-semibold mb-4">Привет</div>
+        <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-6">
+          Меня зовут Максим.<br/>
+          <span class="gradient-text">Я партнёр, не маркетолог.</span>
+        </h2>
+        <div class="space-y-4 text-textmuted text-lg leading-relaxed">
+          <p>За 7 лет я провёл 250+ проектов и однажды решил проверить свою же модель на себе. Запустил консалтинговую компанию с нуля и за год вывел её на 190 млн ₸ оборота.</p>
+          <p>Поэтому когда я говорю «приведу прогретых покупателей», я говорю не из теории. Я делал это для GL-Study, для Сандык-склада, для своей компании, и для десятков других сетей в Казахстане.</p>
+          <p class="text-white">Моя задача простая. Чтобы ты тратил время на сеть и масштаб, а не на встречи с холодными лидами.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-5 mt-10">
+          <div class="border-l-2 border-accent-purple/40 pl-4">
+            <div class="font-display font-extrabold text-3xl gradient-text">250+</div>
+            <div class="text-textmuted text-sm">проектов за 7 лет</div>
+          </div>
+          <div class="border-l-2 border-accent-pink/40 pl-4">
+            <div class="font-display font-extrabold text-3xl gradient-text">190 млн</div>
+            <div class="text-textmuted text-sm">оборот моей компании</div>
+          </div>
+          <div class="border-l-2 border-accent-orange/40 pl-4">
+            <div class="font-display font-extrabold text-3xl gradient-text">8</div>
+            <div class="text-textmuted text-sm">франшиз GL за 2 мес</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL6: КАЛЬКУЛЯТОР
+     ========================================================= -->
+<section id="calculator" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="absolute inset-0 gradient-glow opacity-50 pointer-events-none"></div>
+  <div class="relative max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Посчитай куда ты придёшь<br/>за 5 месяцев
+      </h2>
+      <p class="text-textmuted text-lg">
+        Введи свои цифры. Калькулятор покажет твой возможный прирост и сколько это для тебя стоит. Цифры передадутся менеджеру если решишь записаться.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-7 gradient-border rounded-3xl p-6 md:p-9 reveal">
+        <div class="space-y-7">
+          <div>
+            <div class="flex justify-between items-end mb-3">
+              <label class="text-sm font-semibold text-textmuted">Текущий оборот в месяц</label>
+              <span id="revenueLabel" class="text-2xl font-display font-extrabold text-white">10 000 000 ₸</span>
+            </div>
+            <input id="revenueInput" type="range" min="1000000" max="500000000" step="1000000" value="10000000" class="w-full" />
+            <div class="flex justify-between text-xs text-textmuted mt-2">
+              <span>1 млн</span><span>500 млн</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold text-textmuted block mb-3">Целевой множитель роста за 6 мес</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-mult="2" class="mult-btn py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold transition">x2</button>
+              <button data-mult="2.5" class="mult-btn py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold transition">x2.5</button>
+              <button data-mult="3" class="mult-btn py-3 rounded-xl bg-gradient-to-br from-accent-purple to-accent-pink border border-transparent text-white font-semibold transition active-mult">x3</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between items-end mb-3">
+              <label class="text-sm font-semibold text-textmuted">Текущая средняя цена франшизы</label>
+              <span id="priceLabel" class="text-2xl font-display font-extrabold text-white">7 000 000 ₸</span>
+            </div>
+            <input id="priceInput" type="range" min="0" max="20000000" step="500000" value="7000000" class="w-full" />
+            <div class="flex justify-between text-xs text-textmuted mt-2">
+              <span>0</span><span>20 млн</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-sm font-semibold text-textmuted block mb-3">Сколько точек в сети сейчас</label>
+            <div class="grid grid-cols-4 gap-2">
+              <button data-points="2" class="points-btn py-3 rounded-xl bg-gradient-to-br from-accent-purple to-accent-pink border border-transparent text-white font-semibold transition active-points">2-5</button>
+              <button data-points="6" class="points-btn py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold transition">6-10</button>
+              <button data-points="11" class="points-btn py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold transition">11-20</button>
+              <button data-points="21" class="points-btn py-3 rounded-xl bg-white/5 border border-white/10 text-white font-semibold transition">20+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 reveal reveal-delay-1">
+        <div class="bg-gradient-to-br from-accent-purple/20 via-accent-pink/10 to-transparent border border-white/10 rounded-3xl p-7 md:p-8 h-full flex flex-col">
+          <div class="text-sm tracking-widest uppercase text-textmuted font-semibold mb-6">Твой расчёт</div>
+
+          <div class="space-y-5 flex-grow">
+            <div>
+              <div class="text-textmuted text-sm">Прирост оборота за 6 месяцев</div>
+              <div id="resultDelta" class="font-display font-extrabold text-3xl md:text-4xl gradient-text mt-1">+ 0 ₸</div>
+            </div>
+            <div class="border-t border-white/10 pt-5 grid grid-cols-2 gap-5">
+              <div>
+                <div class="text-textmuted text-xs">Общая стоимость работы</div>
+                <div id="resultCost" class="font-display font-bold text-xl text-white mt-1">0 ₸</div>
+              </div>
+              <div>
+                <div class="text-textmuted text-xs">Чистый эффект</div>
+                <div id="resultProfit" class="font-display font-bold text-xl text-white mt-1">0 ₸</div>
+              </div>
+            </div>
+            <div class="border-t border-white/10 pt-5 grid grid-cols-2 gap-5">
+              <div>
+                <div class="text-textmuted text-xs">ROI на партнёрство</div>
+                <div id="resultRoi" class="font-display font-bold text-xl text-white mt-1">0%</div>
+              </div>
+              <div>
+                <div class="text-textmuted text-xs">Окупится на месяц</div>
+                <div id="resultPayback" class="font-display font-bold text-xl text-white mt-1">~ 4</div>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="openModal('cta-calc')" class="btn-primary w-full mt-7 px-6 py-4 rounded-full text-white font-semibold">
+            Записаться с этими цифрами
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL7: ВОРОНКА (визуал)
+     ========================================================= -->
+<section class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Вот так выглядит<br/>
+        <span class="gradient-text">путь покупателя</span> до твоего стола
+      </h2>
+      <p class="text-textmuted text-lg">
+        Семь шагов, через которые проходит холодный человек прежде чем стать прогретым лидом и оставить заявку.
+      </p>
+    </div>
+
+    <div class="gradient-border rounded-3xl p-7 md:p-10 reveal">
+      <div class="space-y-3">
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">1</div>
+          <span class="text-white">Холодный человек видит креатив в рекламе</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-purple to-accent-pink"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">2</div>
+          <span class="text-white">Кликает и попадает на лендинг или прогревочную цепочку</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-purple to-accent-pink"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">3</div>
+          <span class="text-white">Смотрит видео-кейсы и истории других франчайзи</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-purple to-accent-pink"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">4</div>
+          <span class="text-white">Получает развёрнутую упаковку с цифрами и ответами на возражения</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-purple to-accent-pink"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">5</div>
+          <span class="text-white">Проходит самоквалификацию: бюджет, регион, готовность работать</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-purple to-accent-pink"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-sm font-bold flex-shrink-0">6</div>
+          <span class="text-white">Оставляет заявку уже зная всё о тебе и продукте</span>
+        </div>
+        <div class="ml-5 w-px h-3 bg-gradient-to-b from-accent-pink to-accent-orange"></div>
+        <div class="flex items-center gap-5">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center text-sm font-bold flex-shrink-0 text-white">7</div>
+          <span class="text-white font-semibold">Ты или твой менеджер просто проверяет совместимость и подписывает договор</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL7.5: УПАКОВКА ДИАГНОСТИКИ — что получишь за 15 000 ₸
+     ========================================================= -->
+<section id="diagnostic" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5 overflow-hidden">
+  <div class="absolute inset-0 gradient-glow opacity-60 pointer-events-none"></div>
+  <div class="relative max-w-6xl mx-auto">
+
+    <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-pink/15 border border-accent-pink/30 text-sm text-white mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent-pink animate-pulse"></span>
+        Цена с этой страницы держится 7 дней
+      </div>
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-5">
+        Что ты получишь<br/>
+        <span class="gradient-text">на диагностике за 15 000 ₸</span>
+      </h2>
+      <p class="text-textmuted text-lg leading-relaxed">
+        Это не звонок «давайте познакомимся». Это 60 минут конкретики, документ с расчётом твоей точки Б и набор инструментов на руки общей стоимостью 195 000 ₸. Бесплатно, в дополнение к диагностике.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 mb-10">
+
+      <!-- Что входит в саму диагностику -->
+      <div class="lg:col-span-6 reveal">
+        <div class="gradient-border rounded-3xl p-7 md:p-9 h-full">
+          <div class="flex items-center gap-3 mb-7">
+            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">60 минут со мной</h3>
+          </div>
+
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Личный созвон лично со мной, не с менеджером</span>
+            </li>
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Расчёт твоей точки А и точки Б за 5 месяцев</span>
+            </li>
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Аудит текущей упаковки франшизы, скажу что не работает</span>
+            </li>
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Аудит текущей воронки и трафика, найду где утечка</span>
+            </li>
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Документ с планом на одну страницу (используешь хоть со мной, хоть без меня)</span>
+            </li>
+            <li class="flex items-start gap-3 text-white">
+              <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              <span>Прямые ответы на твои вопросы, без воды</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Бонусы -->
+      <div class="lg:col-span-6 reveal reveal-delay-1">
+        <div class="bg-card border border-stroke rounded-3xl p-7 md:p-9 h-full">
+          <div class="flex items-center gap-3 mb-7">
+            <div class="w-12 h-12 rounded-xl bg-accent-orange/20 flex items-center justify-center">
+              <svg class="w-6 h-6 text-accent-orange" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Бонусы в подарок</h3>
+          </div>
+
+          <ul class="space-y-4">
+            <li class="flex items-start justify-between gap-3 pb-3 border-b border-white/5">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Видео-разбор твоей текущей рекламы</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">50 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+            <li class="flex items-start justify-between gap-3 pb-3 border-b border-white/5">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Шаблон оффера франшизы под язык покупателя</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">30 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+            <li class="flex items-start justify-between gap-3 pb-3 border-b border-white/5">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Чек-лист «Что должна закрывать упаковка франшизы»</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">20 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+            <li class="flex items-start justify-between gap-3 pb-3 border-b border-white/5">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Excel-калькулятор юнит-экономики франшизы</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">40 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+            <li class="flex items-start justify-between gap-3 pb-3 border-b border-white/5">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Доступ в закрытый канал по росту франшиз</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">15 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+            <li class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <span class="text-accent-orange flex-shrink-0 mt-1">+</span>
+                <span class="text-white">Запись диагностики, чтобы пересмотреть в любой момент</span>
+              </div>
+              <div class="text-right flex-shrink-0">
+                <div class="text-textmuted line-through text-sm">40 000 ₸</div>
+                <div class="text-accent-orange font-bold text-sm">в подарок</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Итоговая стоимость + CTA -->
+    <div class="bg-gradient-to-br from-accent-purple/25 via-accent-pink/15 to-accent-orange/15 border border-white/10 rounded-3xl p-8 md:p-12 reveal">
+      <div class="grid md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-7">
+          <div class="space-y-3">
+            <div class="flex items-baseline justify-between md:justify-start md:gap-6">
+              <span class="text-textmuted text-base">Стоимость пакета</span>
+              <span class="text-textmuted text-2xl font-display font-bold line-through">195 000 ₸</span>
+            </div>
+            <div class="flex items-baseline justify-between md:justify-start md:gap-6">
+              <span class="text-white text-lg font-semibold">Сегодня для тебя</span>
+              <span class="font-display font-extrabold text-4xl md:text-5xl gradient-text">15 000 ₸</span>
+            </div>
+          </div>
+          <div class="mt-7 flex items-start gap-3 text-textmuted text-sm leading-relaxed">
+            <svg class="w-5 h-5 text-accent-purple flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span><strong class="text-white">Гарантия возврата.</strong> Если на диагностике решим, что мой формат тебе не подходит, верну 15 000 ₸ без вопросов. Но документ и бонусы остаются у тебя.</span>
+          </div>
+        </div>
+        <div class="md:col-span-5">
+          <button onclick="openModal('cta-diagnostic')" class="btn-primary w-full px-6 py-5 rounded-full text-white font-semibold text-base">
+            Записаться за 15 000 ₸
+          </button>
+          <div class="text-center text-textmuted text-xs mt-4">
+            Оплата принимается при бронировании времени
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     BL8: АНТИКРИТЕРИИ
+     ========================================================= -->
+<section class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-12 gap-10 md:gap-16">
+      <div class="md:col-span-5 reveal">
+        <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight mb-6">
+          С кем я не работаю.<br/>Сразу скажу.
+        </h2>
+        <p class="text-textmuted text-lg leading-relaxed">
+          Я лучше скажу «нет» сейчас, чем буду тратить твоё время и своё на то, что не сработает. Если узнал себя в одном из пунктов, лучше пройдёшь мимо.
+        </p>
+      </div>
+      <div class="md:col-span-7 space-y-3 reveal reveal-delay-1">
+        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="text-white">У тебя меньше 2 точек, и франшиза это «давай попробую сначала продать одну»</span>
+        </div>
+        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="text-white">Хочешь поработать «месяц-два, посмотреть как пойдёт»</span>
+        </div>
+        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="text-white">Не готов вкладываться в рекламу хотя бы $1 000/мес</span>
+        </div>
+        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="text-white">У тебя нет хотя бы одного человека, кто будет принимать звонки от прогретых лидов</span>
+        </div>
+        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-5 flex items-start gap-4">
+          <div class="w-7 h-7 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <svg class="w-3.5 h-3.5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </div>
+          <span class="text-white">Ищешь подрядчика которым можно командовать. Я партнёр, я работаю на равных</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL9: FAQ
+     ========================================================= -->
+<section id="faq" class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display font-extrabold text-3xl md:text-5xl leading-tight">
+        Частые вопросы
+      </h2>
+    </div>
+
+    <div class="space-y-3 reveal">
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">Как именно ты приводишь прогретых покупателей?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Через цепочку касаний. Реклама ловит холодного человека, ведёт на упаковку, далее видео-кейсы, ответы на возражения, самоквалификация. Всё это до того как он напишет тебе. Когда оставляет заявку, у него уже всё в голове сложилось. Подробнее расскажу на диагностике.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">А кто потом будет закрывать сделку?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Ты или твой менеджер. Я отвечаю за привлечение и прогрев. Закрывает сделку твоя сторона, потому что франшиза это про взаимоотношения, не про скрипт. Я дам тебе видео-инструкции и шпаргалки для встреч, но за стол сядешь ты.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">Почему диагностика платная?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Чтоб приходили серьёзные собственники. Это фильтр от случайных. По итогу диагностики получаешь документ с расчётом точки Б и сценарием как туда прийти. Используешь хоть со мной, хоть без меня.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">А если у меня не пойдёт?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">На диагностике мы вместе считаем реальность цели. Если цифры не сходятся, я честно скажу что не возьму. Я не работаю на убыток ни в твоём, ни в своём кармане.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">А если ты сольёшься как все маркетологи?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Я отвечаю своим именем и командой 7 лет. Свою компанию построил на 190 млн за год, 250+ проектов в портфеле. Работаю только с теми, кому могу дать результат. Если не уверен в твоём проекте, не возьму.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">Кто реально делает работу, ты сам или команда?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Команда профессионалов делает реализацию. Я веду стратегию, контролирую результат, лично включаюсь в ключевые решения. Никто из специалистов рынка не делает в одиночку 250+ проектов, у меня тоже одни сутки в дне.</p>
+      </details>
+      <details class="bg-card border border-stroke rounded-2xl px-6 py-5 group">
+        <summary class="flex items-center justify-between gap-4">
+          <h3 class="font-display font-bold text-lg text-white">Что если я не из ниши франшиз?</h3>
+          <span class="faq-icon w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white text-xl flex-shrink-0">+</span>
+        </summary>
+        <p class="text-textmuted leading-relaxed mt-4">Эта посадка для собственников сетей готовых к продаже франшизы. Если у тебя другая модель (производство, клиника, услуги), напиши через форму, я подскажу подходит ли мой формат.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL10: ФИНАЛЬНЫЙ CTA + ФОРМА
+     ========================================================= -->
+<section class="relative py-20 md:py-28 px-5 md:px-8 border-t border-white/5">
+  <div class="absolute inset-0 gradient-glow opacity-70 pointer-events-none"></div>
+  <div class="relative max-w-4xl mx-auto text-center">
+    <h2 class="font-display font-extrabold text-3xl md:text-6xl leading-[1.05] mb-7 reveal">
+      Перестань тратить время<br/>на холодные встречи.
+    </h2>
+    <p class="text-textmuted text-lg max-w-2xl mx-auto mb-10 reveal reveal-delay-1">
+      Заполни заявку. Менеджер свяжется в течение рабочего дня и расскажет как мы можем сработаться.
+    </p>
+
+    <form id="leadForm" onsubmit="submitForm(event, 'cta-final')" class="bg-card border border-stroke rounded-3xl p-7 md:p-10 max-w-2xl mx-auto text-left space-y-5 reveal">
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-textmuted mb-2">Имя и фамилия</label>
+          <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-textmuted/50 focus:outline-none focus:border-accent-purple" placeholder="Айдар Сатпаев" />
+        </div>
+        <div>
+          <label class="block text-sm text-textmuted mb-2">Телефон / WhatsApp</label>
+          <input type="tel" name="phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-textmuted/50 focus:outline-none focus:border-accent-purple" placeholder="+7 ___ ___ __ __" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm text-textmuted mb-2">Ниша бизнеса</label>
+        <select name="niche" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-purple">
+          <option value="">Выбери</option>
+          <option>Образование</option>
+          <option>Хранение / склады</option>
+          <option>Клиники</option>
+          <option>Общепит</option>
+          <option>Услуги</option>
+          <option>Производство</option>
+          <option>Другое</option>
+        </select>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm text-textmuted mb-2">Точек в сети сейчас</label>
+          <select name="points" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-purple">
+            <option value="">Выбери</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3-5</option>
+            <option>6+</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm text-textmuted mb-2">Оборот в месяц, ₸</label>
+          <select name="revenue" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-purple">
+            <option value="">Выбери</option>
+            <option>до 10 млн</option>
+            <option>10-30 млн</option>
+            <option>30-100 млн</option>
+            <option>100+ млн</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm text-textmuted mb-2">Что хочешь от партнёрства? <span class="text-textmuted/70">(опционально)</span></label>
+        <textarea name="message" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-textmuted/50 focus:outline-none focus:border-accent-purple resize-none" placeholder="Например: продавать 5+ франшиз в год"></textarea>
+      </div>
+
+      <input type="hidden" name="source" value="cta-final" />
+      <input type="hidden" name="calc_data" id="calcDataHidden" value="" />
+
+      <button type="submit" class="btn-primary w-full px-8 py-4 rounded-full text-white font-semibold text-base">
+        Записаться на диагностику
+      </button>
+
+      <p class="text-xs text-textmuted/70 text-center">
+        После отправки твои данные попадут только в мою CRM. Третьим лицам не передаются.
+      </p>
+    </form>
+  </div>
+</section>
+
+<!-- =========================================================
+     BL11: FOOTER
+     ========================================================= -->
+<footer class="relative py-12 px-5 md:px-8 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid md:grid-cols-4 gap-8">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center">
+            <span class="font-display font-extrabold text-white text-lg">M</span>
+          </div>
+          <span class="font-display font-bold text-white text-lg">Maxim Partner</span>
+        </div>
+        <p class="text-textmuted leading-relaxed max-w-md">
+          Партнёрство по росту оборота, не маркетинговое агентство.
+        </p>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-4">Контакты</div>
+        <ul class="space-y-2 text-textmuted text-sm">
+          <li><a href="https://t.me/bussinesnamillion" class="hover:text-white transition" target="_blank" rel="noopener">Telegram-канал</a></li>
+          <li><a href="https://www.instagram.com/maxim.storozhenko/" class="hover:text-white transition" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@Stomatolog_na_million" class="hover:text-white transition" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="#" class="hover:text-white transition"><!-- TODO: WhatsApp ссылка -->WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold mb-4">Документы</div>
+        <ul class="space-y-2 text-textmuted text-sm">
+          <li><a href="#" class="hover:text-white transition">Политика конфиденциальности</a></li>
+          <li><a href="#" class="hover:text-white transition">Обработка данных</a></li>
+          <li><span class="text-textmuted/70"><!-- TODO: реквизиты ИП/ТОО -->ИП/ТОО реквизиты</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5 mt-10 pt-6 text-textmuted text-xs text-center">
+      © 2026 Maxim Partner. Все права защищены.
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     STICKY MOBILE CTA
+     ========================================================= -->
+<div id="stickyCta" class="sticky-cta hidden-cta fixed bottom-4 left-4 right-4 z-30 md:hidden">
+  <button onclick="openModal('cta-sticky')" class="btn-primary w-full px-6 py-4 rounded-full text-white font-semibold text-base shadow-lg">
+    Записаться на диагностику
+  </button>
+</div>
+
+<!-- =========================================================
+     MODAL FORM
+     ========================================================= -->
+<div id="leadModal" class="fixed inset-0 z-50 hidden modal-backdrop bg-black/70" onclick="if(event.target===this) closeModal()">
+  <div class="absolute inset-x-0 bottom-0 md:inset-0 md:flex md:items-center md:justify-center md:p-8">
+    <div class="bg-card border border-stroke rounded-t-3xl md:rounded-3xl max-w-lg w-full mx-auto max-h-[92vh] md:max-h-[90vh] flex flex-col overflow-hidden">
+
+      <!-- Pill handle (drawer indicator) для мобилки -->
+      <div class="md:hidden pt-3 pb-1 flex justify-center flex-shrink-0">
+        <div class="w-10 h-1 rounded-full bg-white/15"></div>
+      </div>
+
+      <!-- Sticky header с X -->
+      <div class="flex items-start justify-between gap-4 px-6 md:px-8 pt-4 md:pt-8 pb-5 border-b border-white/5 bg-card flex-shrink-0">
+        <div class="min-w-0">
+          <h3 class="font-display font-extrabold text-xl md:text-2xl text-white mb-1">Запись на диагностику</h3>
+          <p class="text-textmuted text-xs md:text-sm">Менеджер свяжется в течение рабочего дня</p>
+        </div>
+        <button onclick="closeModal()" aria-label="Закрыть" class="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 transition flex-shrink-0 cursor-pointer">
+          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Прокручиваемая область формы -->
+      <div class="overflow-y-auto px-6 md:px-8 py-6" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+        <form id="modalForm" onsubmit="submitForm(event, 'modal')" class="space-y-4">
+          <div>
+            <label class="block text-xs text-textmuted mb-1.5">Имя</label>
+            <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-textmuted/50 focus:outline-none focus:border-accent-purple" placeholder="Айдар" />
+          </div>
+          <div>
+            <label class="block text-xs text-textmuted mb-1.5">Телефон / WhatsApp</label>
+            <input type="tel" name="phone" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-textmuted/50 focus:outline-none focus:border-accent-purple" placeholder="+7 ___ ___ __ __" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-textmuted mb-1.5">Точек в сети</label>
+              <select name="points" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-purple text-sm">
+                <option value="">Выбери</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3-5</option>
+                <option>6+</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-textmuted mb-1.5">Оборот, ₸/мес</label>
+              <select name="revenue" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-accent-purple text-sm">
+                <option value="">Выбери</option>
+                <option>до 10 млн</option>
+                <option>10-30 млн</option>
+                <option>30-100 млн</option>
+                <option>100+ млн</option>
+              </select>
+            </div>
+          </div>
+          <input type="hidden" name="source" id="modalSource" value="" />
+          <button type="submit" class="btn-primary w-full px-6 py-4 rounded-full text-white font-semibold mt-2 cursor-pointer">
+            Записаться на диагностику
+          </button>
+          <p class="text-xs text-textmuted/70 text-center">
+            Спам не отправляем. Только звонок от менеджера.
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     SUCCESS MODAL
+     ========================================================= -->
+<div id="successModal" class="fixed inset-0 z-50 hidden modal-backdrop bg-black/70 flex items-center justify-center p-4">
+  <div class="bg-card border border-stroke rounded-3xl p-8 md:p-10 max-w-md w-full text-center">
+    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-accent-purple to-accent-pink flex items-center justify-center mx-auto mb-6">
+      <svg class="w-8 h-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <h3 class="font-display font-extrabold text-2xl text-white mb-3">Заявка принята</h3>
+    <p class="text-textmuted leading-relaxed mb-6">
+      Менеджер свяжется в течение рабочего дня. Если не дождался, напиши в WhatsApp.
+    </p>
+    <button onclick="closeSuccess()" class="btn-ghost w-full px-6 py-3 rounded-full text-white font-semibold">
+      Закрыть
+    </button>
+  </div>
+</div>
+
+<!-- =========================================================
+     SCRIPTS
+     ========================================================= -->
+<script>
+  // ========== Reveal on scroll ==========
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ========== Калькулятор ==========
+  const revenueInput = document.getElementById('revenueInput');
+  const revenueLabel = document.getElementById('revenueLabel');
+  const priceInput = document.getElementById('priceInput');
+  const priceLabel = document.getElementById('priceLabel');
+  const multBtns = document.querySelectorAll('.mult-btn');
+  const pointsBtns = document.querySelectorAll('.points-btn');
+
+  let currentMult = 3;
+  let currentPoints = 2;
+
+  function formatKzt(value) {
+    if (value >= 1000000000) return (value / 1000000000).toFixed(2).replace(/\.?0+$/, '') + ' млрд ₸';
+    if (value >= 1000000) return (value / 1000000).toFixed(1).replace(/\.0$/, '') + ' млн ₸';
+    if (value >= 1000) return (value / 1000).toFixed(0) + ' тыс ₸';
+    return value + ' ₸';
+  }
+  function formatKztExact(value) {
+    return new Intl.NumberFormat('ru-RU').format(Math.round(value)) + ' ₸';
+  }
+
+  function recalc() {
+    const revenue = parseInt(revenueInput.value, 10);
+    const price = parseInt(priceInput.value, 10);
+
+    revenueLabel.textContent = formatKztExact(revenue);
+    priceLabel.textContent = formatKztExact(price);
+
+    const finalDelta = revenue * (currentMult - 1);
+    const totalDelta = finalDelta * 2.15;
+
+    const fixedCost = 1200000 + 5 * 500000;
+    const percentCost = totalDelta * 0.10;
+    const totalCost = fixedCost + percentCost;
+    const netProfit = totalDelta - totalCost;
+    const roi = totalCost > 0 ? (netProfit / totalCost) * 100 : 0;
+
+    const monthly = [0, 0.05, 0.15, 0.35, 0.60, 1.00];
+    let cumDelta = 0; let cumCost = 1200000; let payback = 6;
+    for (let m = 1; m <= 6; m++) {
+      cumDelta += finalDelta * monthly[m - 1];
+      cumCost += 500000 + finalDelta * monthly[m - 1] * 0.10;
+      if (cumDelta >= cumCost) { payback = m; break; }
+    }
+    if (cumDelta < cumCost) payback = 7;
+
+    document.getElementById('resultDelta').textContent = '+ ' + formatKzt(totalDelta);
+    document.getElementById('resultCost').textContent = formatKzt(totalCost);
+    document.getElementById('resultProfit').textContent = (netProfit >= 0 ? '+ ' : '') + formatKzt(Math.abs(netProfit));
+    document.getElementById('resultRoi').textContent = Math.round(roi) + '%';
+    document.getElementById('resultPayback').textContent = payback <= 6 ? '~ ' + payback : '7+';
+
+    document.getElementById('calcDataHidden').value = JSON.stringify({
+      revenue, mult: currentMult, price, points: currentPoints,
+      delta: totalDelta, cost: totalCost, profit: netProfit, roi, payback
+    });
+  }
+
+  revenueInput.addEventListener('input', recalc);
+  priceInput.addEventListener('input', recalc);
+  multBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      multBtns.forEach(b => {
+        b.classList.remove('active-mult');
+        b.classList.remove('bg-gradient-to-br', 'from-accent-purple', 'to-accent-pink');
+        b.classList.add('bg-white/5', 'border-white/10');
+      });
+      btn.classList.add('active-mult');
+      btn.classList.remove('bg-white/5', 'border-white/10');
+      btn.classList.add('bg-gradient-to-br', 'from-accent-purple', 'to-accent-pink');
+      currentMult = parseFloat(btn.dataset.mult);
+      recalc();
+      track('calculator_used', { mult: currentMult });
+    });
+  });
+  pointsBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      pointsBtns.forEach(b => {
+        b.classList.remove('active-points');
+        b.classList.remove('bg-gradient-to-br', 'from-accent-purple', 'to-accent-pink');
+        b.classList.add('bg-white/5', 'border-white/10');
+      });
+      btn.classList.add('active-points');
+      btn.classList.remove('bg-white/5', 'border-white/10');
+      btn.classList.add('bg-gradient-to-br', 'from-accent-purple', 'to-accent-pink');
+      currentPoints = parseInt(btn.dataset.points, 10);
+      recalc();
+    });
+  });
+  recalc();
+
+  // ========== Modal ==========
+  const modal = document.getElementById('leadModal');
+  const successModal = document.getElementById('successModal');
+  const stickyCta = document.getElementById('stickyCta');
+
+  function openModal(source) {
+    document.getElementById('modalSource').value = source;
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    track('form_open', { source });
+  }
+  function closeModal() {
+    modal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+  function closeSuccess() {
+    successModal.classList.add('hidden');
+    document.body.style.overflow = '';
+  }
+
+  async function submitForm(e, source) {
+    e.preventDefault();
+    const form = e.target;
+    const data = new FormData(form);
+    const payload = {};
+    data.forEach((v, k) => payload[k] = v);
+    payload.source = payload.source || source;
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправляю...'; }
+
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || 'Server error ' + res.status);
+      }
+
+      track('form_submit_success', payload);
+      if (typeof fbq !== 'undefined' && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
+        fbq('track', 'Lead', { source: payload.source });
+      }
+
+      closeModal();
+      successModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      form.reset();
+    } catch (err) {
+      console.error('Submit error:', err);
+      alert('Не получилось отправить заявку. Напиши в WhatsApp или попробуй ещё раз через минуту.');
+    } finally {
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = originalText; }
+    }
+  }
+
+  // ========== Sticky CTA ==========
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 600) stickyCta.classList.remove('hidden-cta');
+    else stickyCta.classList.add('hidden-cta');
+  });
+
+  // ========== Tracking ==========
+  function track(event, payload) {
+    // Meta Pixel — стандартные и кастомные события
+    if (typeof fbq !== 'undefined' && window.META_PIXEL_ID && window.META_PIXEL_ID !== 'META_PIXEL_ID') {
+      const standardEvents = { form_submit_success: 'Lead', view_landing: 'PageView' };
+      if (standardEvents[event]) fbq('track', standardEvents[event], payload || {});
+      else fbq('trackCustom', event, payload || {});
+    }
+    // Yandex Metrica (если будет)
+    if (typeof ym !== 'undefined' && window.YM_COUNTER_ID) {
+      ym(window.YM_COUNTER_ID, 'reachGoal', event);
+    }
+    if (window.location.hostname === 'localhost' || window.location.protocol === 'file:') {
+      console.log('[track]', event, payload);
+    }
+  }
+
+  let scrollMarks = { 25: false, 50: false, 75: false, 100: false };
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight * 100;
+    [25, 50, 75, 100].forEach(m => {
+      if (!scrollMarks[m] && pct >= m) {
+        scrollMarks[m] = true;
+        track('scroll_' + m);
+      }
+    });
+  });
+
+  track('view_landing');
+</script>
+
+</body>
+</html>
