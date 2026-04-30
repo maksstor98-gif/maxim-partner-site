@@ -1505,9 +1505,6 @@
       }
 
       track('form_submit_success', payload);
-      if (typeof fbq !== 'undefined' && window.PIXEL_ID) {
-        fbq('track', 'Lead', { source: payload.source });
-      }
 
       closeModal();
       successModal.classList.remove('hidden');
